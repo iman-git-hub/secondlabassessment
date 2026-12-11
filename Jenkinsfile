@@ -11,6 +11,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
+                echo 'Checking out GitHub repository'
                 git branch: 'main',
                     url: 'https://github.com/iman-git-hub/secondlabassessment.git'
             }
@@ -18,13 +19,15 @@ pipeline {
 
         stage('Compile') {
             steps {
-                sh 'mvn clean compile'
+                echo 'Compiling Java program'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                sh 'mvn test'
+                echo 'Running JUnit test cases'
+                bat 'mvn test'
             }
             post {
                 always {
@@ -35,14 +38,16 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn package'
+                echo 'Building Maven project'
+                bat 'mvn package'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
+                echo 'Analyzing code using SonarQube'
                 withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=secondlabassessment'
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=secondlabassessment'
                 }
             }
         }
@@ -62,7 +67,7 @@ pipeline {
         }
 
         failure {
-            echo 'CI Pipeline failed!'
+            echo 'CI Pipeline failed! Check Console Output.'
         }
 
         always {
