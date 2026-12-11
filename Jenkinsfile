@@ -46,7 +46,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 echo 'Analyzing code using SonarQube'
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv('SonarQube Server') {
                     bat 'mvn sonar:sonar -Dsonar.projectKey=secondlabassessment'
                 }
             }
