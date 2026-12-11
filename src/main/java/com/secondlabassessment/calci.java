@@ -1,0 +1,37 @@
+package com.secondlabassessment;
+
+
+public class calci {
+
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+
+    public double divide(int a, int b) {
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return (double) a / b;
+    }
+
+    public static void main(String[] args) {
+
+        calci c = new calci();
+
+        System.out.println("Calculator Program");
+        System.out.println("------------------");
+
+        System.out.println("Addition: " + c.add(10, 5));
+        System.out.println("Subtraction: " + c.subtract(10, 5));
+        System.out.println("Multiplication: " + c.multiply(10, 5));
+        System.out.println("Division: " + c.divide(10, 5));
+    }
+}
