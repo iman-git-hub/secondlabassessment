@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK25'
-        maven 'Maven3'
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
     }
 
     stages {
@@ -12,7 +12,7 @@ pipeline {
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/YOUR_USERNAME/secondlabassessment.git'
+                    url: 'https://github.com/iman-git-hub/secondlabassessment.git'
             }
         }
 
@@ -42,11 +42,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh '''
-                    mvn sonar:sonar \
-                    -Dsonar.projectKey=secondlabassessment \
-                    -Dsonar.projectName=secondlabassessment
-                    '''
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=secondlabassessment'
                 }
             }
         }
@@ -62,15 +58,15 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline executed successfully!'
+            echo 'CI Pipeline executed successfully!'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo 'CI Pipeline failed!'
         }
 
         always {
-            echo 'CI Pipeline completed.'
+            echo 'Pipeline execution completed.'
         }
     }
 }
